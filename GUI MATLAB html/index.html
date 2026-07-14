@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bezier &amp; NB1 Curve Visualizer</title>
+  <meta name="description" content="Single-page browser version of the MATLAB Bezier and NB1 ergonomic chair curve GUI." />
+  <link rel="stylesheet" href="css/gui.css" />
+</head>
+<body class="gui-page">
+  <div class="matlab-app">
+    <header class="app-header">
+      <div class="app-title">
+        <h1>BEZIER &amp; NB1 CURVE VISUALIZER</h1>
+        <p>Ergonomic Furniture Design <span>|</span> Browser Interactive Curve Interface</p>
+      </div>
+
+      <nav class="view-tabs" aria-label="Workspace view">
+        <button class="view-tab active" data-view="profile">PROFILE</button>
+        <button class="view-tab" data-view="combined">COMBINED RESULTS</button>
+        <button class="view-tab" data-view="validation">VALIDATION</button>
+      </nav>
+
+      <div id="modeBadge" class="mode-badge bezier">BEZIER MODE</div>
+    </header>
+
+    <div class="app-body">
+      <aside class="sidebar" aria-label="Curve controls">
+        <section class="control-section">
+          <h2>CURVE TYPE</h2>
+          <button class="control-button curve-button active bezier" data-curve="Bezier">BEZIER</button>
+          <button class="control-button curve-button" data-curve="NB1">NB1</button>
+        </section>
+
+        <section class="control-section">
+          <h2>DEGREE</h2>
+          <button class="control-button degree-button active" data-degree="2">Degree 2</button>
+          <button class="control-button degree-button" data-degree="3">Degree 3</button>
+          <button class="control-button degree-button" data-degree="4">Degree 4</button>
+          <button class="control-button degree-button" data-degree="5">Degree 5</button>
+        </section>
+
+        <section class="control-section">
+          <h2>DISPLAY</h2>
+          <button id="polygonToggle" class="control-button display-button active" type="button" aria-pressed="true">
+            Control Polygon: ON
+          </button>
+        </section>
+
+        <section class="description-section">
+          <h2>DESCRIPTION</h2>
+          <div id="infoCard" class="description-card" aria-live="polite"></div>
+        </section>
+      </aside>
+
+      <main class="main-stage">
+        <section class="view-panel active" data-view-panel="profile" aria-label="Selected curve profile">
+          <div class="profile-heading">
+            <h2 id="plotTitle">BEZIER CURVE | DEGREE 2 (Quadratic)</h2>
+            <p id="formulaText"></p>
+          </div>
+          <div class="profile-plot-wrap">
+            <svg id="mainPlot" class="profile-plot" role="img" aria-label="Selected ergonomic chair curve"></svg>
+            <div class="profile-legend" aria-hidden="true">
+              <span><i class="legend-control"></i> Control Polygon</span>
+              <span><i id="selectedLegendLine" class="legend-curve"></i><b id="selectedLegendText">BEZIER Degree 2</b></span>
+            </div>
+          </div>
+          <p class="workspace-note">Use the Degree buttons to compare quadratic, cubic, quartic and quintic forms. Use the Control Polygon button to show or hide the black control polygon.</p>
+        </section>
+
+        <section class="view-panel" data-view-panel="combined" aria-label="Combined Bezier and NB1 results">
+          <div class="view-heading-row">
+            <div>
+              <h2>COMBINED BEZIER AND NB1 CURVES</h2>
+              <p>Degrees 2–5 displayed together using the Figure 17/18 MATLAB colour mapping.</p>
+            </div>
+            <label class="compact-check">
+              <input id="combinedPolygonToggle" type="checkbox" />
+              <span>Show control polygons</span>
+            </label>
+          </div>
+          <div class="combined-plot-wrap">
+            <svg id="combinedPlot" class="combined-plot" role="img" aria-label="All eight Bezier and NB1 chair curves"></svg>
+          </div>
+          <p class="workspace-note">This view combines Bezier and NB1 Degrees 2, 3, 4 and 5 in the same coordinate system.</p>
+        </section>
+
+        <section class="view-panel" data-view-panel="validation" aria-label="Continuity and curvature validation">
+          <div class="view-heading-row validation-heading">
+            <div>
+              <h2 id="validationTitle">DEGREE 2 CONTINUITY &amp; CURVATURE VALIDATION</h2>
+              <p>G0/G1 shape checks, C0/C1/C2 results and G2-like curvature behaviour.</p>
+            </div>
+            <button id="openDetails" class="details-button" type="button">VIEW JOIN RESULTS</button>
+          </div>
+
+          <div class="validation-grid">
+            <article class="validation-card shape-card">
+              <h3 id="bezierShapeTitle">Bezier Degree 2: G0 and G1</h3>
+              <svg id="bezierShapePlot" role="img" aria-label="Bezier continuity validation"></svg>
+            </article>
+            <article class="validation-card shape-card">
+              <h3 id="nb1ShapeTitle">NB1 Degree 2: G0 and G1</h3>
+              <svg id="nb1ShapePlot" role="img" aria-label="NB1 continuity validation"></svg>
+            </article>
+            <article class="validation-card curvature-card">
+              <h3 id="bezierCurvatureTitle">Bezier Degree 2: Curvature</h3>
+              <svg id="bezierCurvaturePlot" role="img" aria-label="Bezier curvature validation"></svg>
+            </article>
+            <article class="validation-card curvature-card">
+              <h3 id="nb1CurvatureTitle">NB1 Degree 2: Curvature</h3>
+              <svg id="nb1CurvaturePlot" role="img" aria-label="NB1 curvature validation"></svg>
+            </article>
+          </div>
+
+          <div id="validationSummaryCompact" class="validation-summary-compact" aria-live="polite"></div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="app-footer">
+      <span>Bezier and NB1 Curve Modelling in Ergonomic Furniture Design</span>
+      <span>dt = 0.01 <b>•</b> 5 curve segments <b>•</b> 4 validation joins</span>
+    </footer>
+  </div>
+
+  <dialog id="joinDialog" class="join-dialog">
+    <div class="dialog-head">
+      <div>
+        <h2 id="dialogTitle">Continuity results</h2>
+        <p>C0/G0: endpoint position · G1: tangent angle · C1/C2: derivative errors · Δκ: curvature jump</p>
+      </div>
+      <button id="closeDetails" type="button" aria-label="Close results">×</button>
+    </div>
+    <div id="joinResultsTable" class="dialog-table-wrap"></div>
+  </dialog>
+
+  <script type="module" src="js/gui-app.js"></script>
+</body>
+</html>
